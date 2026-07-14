@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MatrosDMS — Your Documents. Your Rules.</title>
+  <meta name="description" content="A local-first, open source document management system. Organize files the way you think — hierarchical Who × What × Where context tags. Full-text search over PDFs, scans (OCR) and email. AES-256 encryption at rest. Nothing leaves your machine." />
+  <meta name="keywords" content="self-hosted document management, open source DMS, paperless alternative, local-first, encrypted document archive, OCR full-text search, email archiving, AGPL" />
+  <meta name="author" content="MatrosDMS" />
+  <link rel="canonical" href="https://matrosdms.github.io/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Open Graph (Reddit / Facebook / Slack / Discord link previews) -->
+  <meta property="og:site_name" content="MatrosDMS" />
+  <meta property="og:title" content="MatrosDMS — Your Documents. Your Rules." />
+  <meta property="og:description" content="Local-first, open source document management: Who × What × Where context tags, full-text search over PDFs, scans and email, AES-256 encrypted at rest. No cloud." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matrosdms.github.io/" />
+  <meta property="og:image" content="https://matrosdms.github.io/screenshot.jpg" />
+  <meta property="og:image:width" content="2000" />
+  <meta property="og:image:height" content="1076" />
+  <meta property="og:image:alt" content="The MatrosDMS dashboard — documents filed by Who × What × Where context, with a searchable timeline." />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MatrosDMS — Your Documents. Your Rules." />
+  <meta name="twitter:description" content="Local-first, open source document management: Who × What × Where context tags, full-text search over PDFs, scans and email, AES-256 encrypted at rest. No cloud." />
+  <meta name="twitter:image" content="https://matrosdms.github.io/screenshot.jpg" />
+
+  <!-- Structured data: helps Google classify MatrosDMS as an application -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MatrosDMS",
+    "url": "https://matrosdms.github.io/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Linux, macOS, Windows (Docker, JAR, portable)",
+    "description": "A local-first, self-hosted document management system. File documents by hierarchical Who × What × Where context, search their full text (PDF, OCR, email), and keep everything AES-256 encrypted on your own hardware.",
+    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+    "image": "https://matrosdms.github.io/screenshot.jpg",
+    "softwareHelp": "https://github.com/matrosdms/matrosdms",
+    "codeRepository": "https://github.com/matrosdms/matrosdms",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <rect x="2" y="2" width="10" height="10" rx="2" fill="var(--accent)"/>
+          <rect x="16" y="2" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.5"/>
+          <rect x="2" y="16" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.5"/>
+          <rect x="16" y="16" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.25"/>
+        </svg>
+        <span>MatrosDMS</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#deploy">Deploy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://github.com/matrosdms/matrosdms" class="nav-cta" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-glow g1"></div>
+      <div class="bg-glow g2"></div>
+    </div>
+
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Open Source &nbsp;·&nbsp; Privacy-First &nbsp;·&nbsp; 100% Local
+      </div>
+
+      <h1 class="hero-h1">
+        Your documents.<br/>
+        Your folders.<br/>
+        <em>Your rules.</em>
+      </h1>
+
+      <p class="hero-sub">
+        MatrosDMS organizes your files the way you think — hierarchical
+        <strong>Who × What × Where</strong> context tags. Full-text search.
+        AES-256 encryption. Nothing leaves your machine.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#deploy" class="btn-primary">Get Started</a>
+        <a href="#features" class="btn-ghost">Explore Features</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="sv">AES-256</span><span class="sl">Encryption</span></div>
+        <div class="sdiv"></div>
+        <div class="stat"><span class="sv">100%</span><span class="sl">Local</span></div>
+        <div class="sdiv"></div>
+        <div class="stat"><span class="sv">AGPL v3</span><span class="sl">License</span></div>
+        <div class="sdiv"></div>
+        <div class="stat"><span class="sv">Java 25</span><span class="sl">Backend</span></div>
+      </div>
+    </div>
+
+    <!-- Real screenshot -->
+    <div class="hero-screen">
+      <div class="screen-frame">
+        <div class="screen-bar">
+          <span class="sb-dot r"></span>
+          <span class="sb-dot y"></span>
+          <span class="sb-dot g"></span>
+          <span class="sb-url">matrosdms — dashboard</span>
+        </div>
+        <div class="screen-img-wrap">
+          <img src="screenshot.jpg" alt="MatrosDMS dashboard screenshot" class="screen-img" width="2000" height="1076" />
+          <div class="screen-fade"></div>
+        </div>
+      </div>
+      <div class="screen-glow" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-eyebrow">Features</div>
+      <h2 class="section-h2">Everything you need.<br/>Nothing you don't.</h2>
+      <div class="features-grid">
+        <div class="feat-card feat-span2">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7a4 4 0 014-4h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7z"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Hierarchical Context Navigation</h3>
+          <p>Organize documents the way you think — <strong>Who × What × Where</strong>. Select a context once and everything you drop inside inherits those tags automatically. No per-file labeling. Just a clean timeline.</p>
+          <div class="feat-code">
+            <div class="fc-row"><span class="fc-dim">WHO</span>   Family → <span class="fc-acc">Mr. Smith</span></div>
+            <div class="fc-row"><span class="fc-dim">WHAT</span>  Finance → <span class="fc-acc">Pension Fund</span></div>
+            <div class="fc-row"><span class="fc-dim">WHERE</span> Employers → <span class="fc-acc">Google</span></div>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <h3>Full-Text Search &amp; MQL</h3>
+          <p>Apache Lucene powers instant search through PDFs, scanned docs (OCR), and emails. Or query with MQL:</p>
+          <div class="feat-code"><div class="fc-row"><span class="fc-acc">who:</span>Martin <span class="fc-acc">where:</span>Amazon <span class="fc-acc">kind:</span>Invoice</div></div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3>Encrypted at Rest</h3>
+          <p>AES-256-CTR encryption for every stored file. Argon2id key derivation. If your disk is stolen, your data is unreadable.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3>Email Archiving</h3>
+          <p>Drop <code>.eml</code> files, or point your mail client at the built-in server — attachments are extracted, indexed and linked automatically. SMTP on <code>2525</code>, IMAP on <code>1143</code>, both bound locally.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <h3>Timeline &amp; Reminders</h3>
+          <p>Every context has a chronological timeline with lifecycle states. Set reminders on folders or documents — never miss a contract renewal.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3>Smart Classification</h3>
+          <p>A heuristic rule engine proposes the context, kind and tags for every new document — and an optional local LLM via Ollama sharpens the guess. All processing stays on your hardware, always.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <div class="section-eyebrow">Workflow</div>
+      <h2 class="section-h2">From inbox to archive<br/>in four steps.</h2>
+      <div class="workflow">
+        <div class="wf-step">
+          <div class="wf-n">01</div>
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          </div>
+          <h3>Drop</h3>
+          <p>Scan, upload, or email documents into the inbox. PDFs, images, .eml and more.</p>
+        </div>
+        <div class="wf-arr">&#8594;</div>
+        <div class="wf-step">
+          <div class="wf-n">02</div>
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3>Review</h3>
+          <p>AI and rule engine suggest tags. Confirm or adjust in one click.</p>
+        </div>
+        <div class="wf-arr">&#8594;</div>
+        <div class="wf-step">
+          <div class="wf-n">03</div>
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3>Archive</h3>
+          <p>Document is encrypted, OCR-indexed and filed in its context.</p>
+        </div>
+        <div class="wf-arr">&#8594;</div>
+        <div class="wf-step">
+          <div class="wf-n">04</div>
+          <div class="feat-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <h3>Find</h3>
+          <p>Full-text search returns results in milliseconds — even years later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section" id="stack">
+    <div class="container">
+      <div class="section-eyebrow">Technology</div>
+      <h2 class="section-h2">Modern stack.<br/>No legacy baggage.</h2>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <div class="stack-layer">Backend</div>
+          <div class="stack-tags">
+            <span>Java 25</span><span>Spring Boot 3.5</span><span>Hibernate Search 7</span><span>Apache Lucene</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-layer">Frontend</div>
+          <div class="stack-tags">
+            <span>Vue 3</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>TanStack Query</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-layer">Security</div>
+          <div class="stack-tags">
+            <span>AES-256-CTR</span><span>Argon2id</span><span>Bouncy Castle</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-layer">Document Processing</div>
+          <div class="stack-tags">
+            <span>Apache Tika</span><span>Tesseract OCR</span><span>Apache James SMTP</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-layer">Database</div>
+          <div class="stack-tags">
+            <span>Embedded H2</span><span>PostgreSQL</span><span>Flyway Migrations</span>
+          </div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-layer">Local AI</div>
+          <div class="stack-tags">
+            <span>Ollama</span><span>Local LLMs</span><span>Heuristic rule engine</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOY -->
+  <section class="section section-alt" id="deploy">
+    <div class="container">
+      <div class="section-eyebrow">Deployment</div>
+      <h2 class="section-h2">Run it your way.</h2>
+
+      <div class="deploy-grid">
+
+        <!-- Docker standalone -->
+        <div class="deploy-card">
+          <div class="dep-header">
+            <span class="dep-icon">🐳</span>
+            <h3>Docker</h3>
+          </div>
+          <p>Runs on port <code>9090</code>. SMTP on <code>2525</code>, IMAP on <code>1143</code>.</p>
+          <div class="codeblock">
+            <div class="cb-head"><span>bash</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>docker run -p 9090:9090 \
+  -v ./data:/data \
+  mschwehl/matrosdms</code></pre>
+          </div>
+        </div>
+
+        <!-- Source -->
+        <div class="deploy-card">
+          <div class="dep-header">
+            <span class="dep-icon">💻</span>
+            <h3>Build from Source</h3>
+          </div>
+          <p>Requires Java 25. Produces a standalone JAR and Windows <code>.exe</code>.</p>
+          <div class="codeblock">
+            <div class="cb-head"><span>bash</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>git clone https://github.com/matrosdms/matrosdms.git
+cd matrosdms
+mvn install</code></pre>
+          </div>
+        </div>
+
+        <!-- Docker Compose + PostgreSQL -->
+        <div class="deploy-card deploy-card-wide">
+          <div class="dep-header">
+            <span class="dep-icon">🐘</span>
+            <h3>Docker Compose with PostgreSQL</h3>
+          </div>
+          <p>Use PostgreSQL as your database backend for production deployments.</p>
+          <div class="codeblock">
+            <div class="cb-head"><span>docker-compose.yml</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>services:
+  matrosdms:
+    image: mschwehl/matrosdms
+    ports:
+      - "9090:9090"
+      - "2525:2525"
+      - "1143:1143"
+    volumes:
+      - ./data:/data
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/matros
+      SPRING_DATASOURCE_USERNAME: matros
+      SPRING_DATASOURCE_PASSWORD: secret
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: matros
+      POSTGRES_USER: matros
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:</code></pre>
+          </div>
+        </div>
+
+        <!-- Windows & Linux -->
+        <div class="deploy-card deploy-card-accent deploy-card-wide">
+          <div class="dep-header">
+            <span class="dep-icon">📦</span>
+            <h3>Portable Downloads</h3>
+          </div>
+          <p>Download standalone versions for Windows or Linux — no Java installation required. Runs completely on your system.</p>
+          <div class="cta-btns">
+            <a href="https://github.com/matrosdms/matrosdms/releases/" class="btn-primary btn-sm" target="_blank" rel="noopener">
+              Windows Portable
+            </a>
+            <a href="https://github.com/matrosdms/matrosdms/releases/" class="btn-ghost btn-sm" target="_blank" rel="noopener">
+              Linux Tarball
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Port reference -->
+      <div class="port-table">
+        <div class="port-title">Exposed Ports</div>
+        <div class="port-row">
+          <span class="port-num">9090</span>
+          <span class="port-desc">Web UI &amp; REST API</span>
+        </div>
+        <div class="port-row">
+          <span class="port-num">2525</span>
+          <span class="port-desc">SMTP — receive emails directly into the inbox</span>
+        </div>
+        <div class="port-row">
+          <span class="port-num">1143</span>
+          <span class="port-desc">IMAP — access archived mail from any client</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container contact-inner">
+      <div class="section-eyebrow">Contact</div>
+      <h2 class="section-h2">Get in touch.</h2>
+      <p class="contact-sub">Questions, feedback, or just want to say hi? Bugs and feature requests are best raised on GitHub — everything else, drop a mail.</p>
+      <div class="contact-email" id="email-wrap" role="link" tabindex="0" aria-label="Send an e-mail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <span id="email-text">(enable JavaScript to see the address)</span>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/matrosdms/matrosdms/issues" class="contact-link" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          Open an Issue on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="container cta-inner">
+      <h2>Take control of your documents.</h2>
+      <p>Open source. Privacy-first. Forever yours.</p>
+      <div class="cta-btns">
+        <a href="https://github.com/matrosdms/matrosdms" class="btn-primary" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          Star on GitHub
+        </a>
+        <a href="#contact" class="btn-ghost">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+          <rect x="2" y="2" width="10" height="10" rx="2" fill="var(--accent)"/>
+          <rect x="16" y="2" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.5"/>
+          <rect x="2" y="16" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.5"/>
+          <rect x="16" y="16" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.25"/>
+        </svg>
+        MatrosDMS
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/matrosdms/matrosdms" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/matrosdms/matrosdms#readme" target="_blank" rel="noopener">Docs</a>
+        <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL v3 License</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 MatrosDMS. Open Source.</div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

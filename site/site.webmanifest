@@ -1,0 +1,12 @@
+{
+  "name": "MatrosDMS",
+  "short_name": "MatrosDMS",
+  "description": "A local-first document management system — file by Who × What × Where context, search the full text, keep it encrypted on your own machine.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#3b9eff",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ]
+}

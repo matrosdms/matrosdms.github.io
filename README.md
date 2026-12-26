@@ -5,8 +5,7 @@ local-first document management system. Plain static HTML/CSS/JS — **no build
 step, no dependencies**.
 
 Published at <https://matrosdms.github.io>. This replaces the old
-`matrosdms-website` repo (and the paid `matrosdms.com` hosting) — GitHub Pages
-serves it for free.
+`matrosdms-website` repo; GitHub Pages serves it for free.
 
 ## Run locally
 
